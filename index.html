@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="เรซูเม่และประวัติส่วนตัว">
+    <title>เรซูเม่ | ณัฐพงษ์ ริยะบุตร</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #19333a;
+            --muted: #60777b;
+            --accent: #147d73;
+            --paper: #ffffff;
+            --canvas: #edf5f3;
+        }
+
+        body {
+            font-family: "Prompt", sans-serif;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        .resume-sheet {
+            max-width: 1050px;
+            background: var(--paper);
+            box-shadow: 0 1rem 3rem rgba(23, 36, 59, .1);
+        }
+
+        .profile-panel {
+            color: #fff;
+            background: linear-gradient(160deg, #2456b8, #173b83);
+            border-right: 0;
+        }
+
+        .profile-panel .eyebrow {
+            color: #c3d7ff;
+        }
+
+        .profile-panel .section-title {
+            border-bottom-color: rgba(255, 255, 255, .22);
+        }
+
+        .profile-panel .section-title::before {
+            background: #a9c7ff;
+        }
+
+        .profile-panel .text-secondary,
+        .profile-panel .detail-label {
+            color: rgba(255, 255, 255, .74) !important;
+        }
+
+        .profile-panel a {
+            color: #d7e5ff;
+        }
+
+        .avatar {
+            width: 112px;
+            height: 112px;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            background: #d8eee8;
+            color: var(--accent);
+            object-fit: cover;
+            object-position: center 25%;
+            box-shadow: 0 .25rem 1rem rgba(23, 36, 59, .1);
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .profile-name {
+            font-size: clamp(1.45rem, 2.6vw, 2rem);
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .section-title {
+            border-bottom: 1px solid #e0ece8;
+            padding-bottom: .65rem;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 1rem;
+            margin-right: .6rem;
+            border-radius: 2px;
+            background: var(--accent);
+            vertical-align: -2px;
+        }
+
+        .detail-label {
+            color: var(--muted);
+            font-size: .78rem;
+        }
+
+        .skill-pill {
+            background: #e5edff;
+            color: #21468a;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            --bs-btn-bg: var(--accent);
+            --bs-btn-border-color: var(--accent);
+            --bs-btn-hover-bg: #10665f;
+            --bs-btn-hover-border-color: #10665f;
+            --bs-btn-active-bg: #0c5953;
+            --bs-btn-active-border-color: #0c5953;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1.25rem;
+            border-left: 1px solid #d2e3de;
+        }
+
+        .timeline-item::before {
+            position: absolute;
+            top: .25rem;
+            left: -.32rem;
+            width: .6rem;
+            height: .6rem;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
+            content: "";
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            body {
+                background: #fff;
+                font-size: 10pt;
+            }
+
+            .resume-sheet {
+                max-width: none;
+                box-shadow: none;
+            }
+
+            .profile-panel {
+                background: #1d438f !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            a {
+                color: inherit;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="container py-4 no-print">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+                <p class="eyebrow mb-1">Resume / Curriculum Vitae</p>
+                <p class="text-secondary mb-0 small">แก้ไขข้อความตัวอย่างให้เป็นข้อมูลของคุณก่อนใช้งาน</p>
+            </div>
+            <button class="btn btn-primary px-4" type="button" onclick="window.print()">
+                พิมพ์ / บันทึกเป็น PDF
+            </button>
+        </div>
+    </header>
+
+    <main class="container pb-5">
+        <article class="resume-sheet mx-auto rounded-4 overflow-hidden">
+            <div class="row g-0">
+                <aside class="profile-panel col-lg-4 p-4 p-md-5">
+                    <img class="avatar mb-4" src="profile.webp" alt="รูปโปรไฟล์ของณัฐพงษ์ ริยะบุตร">
+                    <p class="eyebrow mb-2">ประวัติส่วนตัว</p>
+                    <h1 class="profile-name fw-bold mb-1">ณัฐพงษ์ ริยะบุตร</h1>
+                    <p class="text-secondary fs-5 mb-4">ตำแหน่งงานที่สนใจ / นักศึกษา</p>
+
+                    <section class="mb-4" aria-labelledby="contact-heading">
+                        <h2 class="section-title" id="contact-heading">ข้อมูลติดต่อ</h2>
+                        <dl class="mb-0">
+                            <div class="mb-3">
+                                <dt class="detail-label">โทรศัพท์</dt>
+                                <dd class="mb-0">08X-XXX-XXXX</dd>
+                            </div>
+                            <div class="mb-3">
+                                <dt class="detail-label">อีเมล</dt>
+                                <dd class="mb-0"><a href="mailto:your.email@example.com">your.email@example.com</a></dd>
+                            </div>
+                            <div class="mb-3">
+                                <dt class="detail-label">ที่อยู่</dt>
+                                <dd class="mb-0">จังหวัด / ประเทศ</dd>
+                            </div>
+                            <div>
+                                <dt class="detail-label">ผลงานออนไลน์</dt>
+                                <dd class="mb-0"><a href="https://example.com">เว็บไซต์หรือ Portfolio</a></dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section class="mb-4" aria-labelledby="skills-heading">
+                        <h2 class="section-title" id="skills-heading">ทักษะ</h2>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge rounded-pill skill-pill px-3 py-2">การสื่อสาร</span>
+                            <span class="badge rounded-pill skill-pill px-3 py-2">ทำงานเป็นทีม</span>
+                            <span class="badge rounded-pill skill-pill px-3 py-2">Microsoft Office</span>
+                            <span class="badge rounded-pill skill-pill px-3 py-2">ทักษะเฉพาะทาง</span>
+                        </div>
+                    </section>
+
+                    <section aria-labelledby="languages-heading">
+                        <h2 class="section-title" id="languages-heading">ภาษา</h2>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>ภาษาไทย</span><span class="text-secondary">ภาษาแม่</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>ภาษาอังกฤษ</span><span class="text-secondary">ระบุระดับ</span>
+                        </div>
+                    </section>
+                </aside>
+
+                <div class="col-lg-8 p-4 p-md-5">
+                    <section class="mb-5" aria-labelledby="about-heading">
+                        <h2 class="section-title" id="about-heading">แนะนำตัว</h2>
+                        <p class="text-secondary mb-0">
+                            เขียนสรุปเกี่ยวกับตัวคุณ จุดแข็ง และเป้าหมายในการทำงาน 2–3 ประโยค
+                            โดยเลือกเนื้อหาให้สอดคล้องกับตำแหน่งที่สมัคร
+                        </p>
+                    </section>
+
+                    <section class="mb-5" aria-labelledby="experience-heading">
+                        <h2 class="section-title" id="experience-heading">ประสบการณ์</h2>
+                        <div class="timeline-item mb-4">
+                            <div class="d-flex flex-wrap justify-content-between gap-1">
+                                <h3 class="h6 fw-bold mb-1">ประสบการณ์ทำงาน</h3>
+                                <span class="text-secondary small">ระบุช่วงเวลา</span>
+                            </div>
+                            <p class="text-secondary mb-2">Naza</p>
+                            <ul class="text-secondary ps-3 mb-0">
+                                <li>อธิบายหน้าที่หรือผลงานที่สำคัญ โดยระบุผลลัพธ์ให้ชัดเจน</li>
+                                <li>เพิ่มความสำเร็จหรือทักษะที่เกี่ยวข้องกับตำแหน่งที่สมัคร</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="d-flex flex-wrap justify-content-between gap-1">
+                                <h3 class="h6 fw-bold mb-1">ประสบการณ์หรือผลงานเพิ่มเติม</h3>
+                                <span class="text-secondary small">ปีเริ่มต้น – ปีสิ้นสุด</span>
+                            </div>
+                            <p class="text-secondary mb-0">ระบุรายละเอียดสั้น ๆ ของบทบาทและสิ่งที่ได้เรียนรู้</p>
+                        </div>
+                    </section>
+
+                    <section class="mb-5" aria-labelledby="education-heading">
+                        <h2 class="section-title" id="education-heading">ประวัติการศึกษา</h2>
+                        <div class="timeline-item">
+                            <div class="d-flex flex-wrap justify-content-between gap-1">
+                                <h3 class="h6 fw-bold mb-1">ชื่อวุฒิการศึกษา / สาขาวิชา</h3>
+                                <span class="text-secondary small">ปีที่เริ่ม – ปีที่จบ</span>
+                            </div>
+                            <p class="text-secondary mb-1">ชื่อสถานศึกษา</p>
+                            <p class="text-secondary small mb-0">เกรดเฉลี่ยหรือวิชาที่เกี่ยวข้อง (ถ้าต้องการระบุ)</p>
+                        </div>
+                    </section>
+
+                    <section aria-labelledby="projects-heading">
+                        <h2 class="section-title" id="projects-heading">ผลงานและกิจกรรม</h2>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="border rounded-3 p-3 h-100">
+                                    <h3 class="h6 fw-bold">ชื่อผลงาน / โครงการ</h3>
+                                    <p class="text-secondary small mb-0">สรุปบทบาทและผลลัพธ์ของผลงานใน 1–2 ประโยค</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="border rounded-3 p-3 h-100">
+                                    <h3 class="h6 fw-bold">กิจกรรม / ประกาศนียบัตร</h3>
+                                    <p class="text-secondary small mb-0">ระบุสิ่งที่เกี่ยวข้องกับการเรียนหรือสายงานที่สมัคร</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+</body>
+</html>
